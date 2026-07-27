@@ -21,6 +21,7 @@ class GildedRose {
         boolean isAgedBrie = item.name.equals("Aged Brie");
         boolean isBackstagePasses = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
         boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
+        boolean isConjured = item.name.contains("Conjured");
 
         if (isSulfuras) {
             return;
@@ -40,6 +41,9 @@ class GildedRose {
                 }
             } else {
                 decreaseQuality(item);
+                if (isConjured) {
+                    decreaseQuality(item);
+                }
             }
         } else {
             if (isAgedBrie) {
@@ -48,6 +52,9 @@ class GildedRose {
                 item.quality = 0;
             } else {
                 decreaseQuality(item);
+                if (isConjured) {
+                    decreaseQuality(item);
+                }
             }
         }
     }
