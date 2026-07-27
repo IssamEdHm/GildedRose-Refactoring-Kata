@@ -8,47 +8,53 @@ class GildedRose {
     }
 
     public void updateQuality() {
-        for (int i = 0; i < items.length; i++) {
+        for (Item item : items) {
+            updateQualityForItem(item, false);
+            updateSellIn(item);
+            if (item.sellIn < 0) {
+                updateQualityForItem(item, true);
+            }
+        }
+    }
 
-            boolean isAgedBrie = items[i].name.equals("Aged Brie");
-            boolean isBackstagePasses = items[i].name.equals("Backstage passes to a TAFKAL80ETC concert");
-            boolean isSulfuras = items[i].name.equals("Sulfuras, Hand of Ragnaros");
+    private void updateQualityForItem(Item item, boolean expired) {
+        boolean isAgedBrie = item.name.equals("Aged Brie");
+        boolean isBackstagePasses = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
+        boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
 
-            if (!isAgedBrie && !isBackstagePasses) {
-                if (!isSulfuras) {
-                    decreaseQuality(items[i]);
-                }
-            } else {
-                increaseQuality(items[i]);
+        if (isSulfuras) {
+            return;
+        }
+
+        if (!expired) {
+            if (isAgedBrie || isBackstagePasses) {
+                increaseQuality(item);
 
                 if (isBackstagePasses) {
-                    if (items[i].sellIn < 11) {
-                        increaseQuality(items[i]);
+                    if (item.sellIn < 11) {
+                        increaseQuality(item);
                     }
-
-                    if (items[i].sellIn < 6) {
-                        increaseQuality(items[i]);
+                    if (item.sellIn < 6) {
+                        increaseQuality(item);
                     }
                 }
+            } else {
+                decreaseQuality(item);
             }
+        } else {
+            if (isAgedBrie) {
+                increaseQuality(item);
+            } else if (isBackstagePasses) {
+                item.quality = 0;
+            } else {
+                decreaseQuality(item);
+            }
+        }
+    }
 
-            if (!isSulfuras) {
-                items[i].sellIn = items[i].sellIn - 1;
-            }
-
-            if (items[i].sellIn < 0) {
-                if (!isAgedBrie) {
-                    if (!isBackstagePasses) {
-                        if (!isSulfuras) {
-                            decreaseQuality(items[i]);
-                        }
-                    } else {
-                        items[i].quality = items[i].quality - items[i].quality;
-                    }
-                } else {
-                    increaseQuality(items[i]);
-                }
-            }
+    private void updateSellIn(Item item) {
+        if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
+            item.sellIn = item.sellIn - 1;
         }
     }
 
